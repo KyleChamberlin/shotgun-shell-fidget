@@ -5,13 +5,13 @@ agent as an assumption that Kyle has not objected to.
 
 ## What it must do
 
-Set by Kyle or his son:
+Set by Kyle or Theo:
 
 - Hold two shells side by side in a case that is longer than wide, under a lid.
 - Hold each shell with a pair of magnets, one in the shell and one in the bottom of the case. A small, sudden pull frees
   it.
 - Feel satisfying to open and close, and to pop the shells out and in.
-- Fit in his son's hand. Kyle compares it to an AirPods case.
+- Fit in Theo's hand. Kyle compares it to an AirPods case.
 
 Assumed by the agent, nobody has objected:
 
@@ -24,26 +24,45 @@ Assumed by the agent, nobody has objected:
 
 Real things the design has to fit. Say how each was measured and how exact it is.
 
-*Not answered yet.*
+| Thing          | Size                                | Source                                                                            |
+| -------------- | ----------------------------------- | --------------------------------------------------------------------------------- |
+| Magnets        | 6 mm across, 2 mm thick             | [Listing](https://www.amazon.com/dp/B07KJ9H31P); not measured                     |
+| 12 gauge shell | 20.55 mm at the base, 69.85 mm long | [Lindcott Armory](https://lindcottarmory.com/cartridge/12-gauge), largest allowed |
+| AA battery     | 14.5 mm across, 50.5 mm long        | Common standard size; not looked up                                               |
+| Theo's hand    | Unknown                             | The case is tried in it                                                           |
 
 ## Parameters
 
 Why a size can change, and what goes wrong outside its limits. The values are in `cad/parameters.json`.
 
 Kyle wants visitors to change at least the size of the magnets and of the shells, because everyone has other magnets.
-The limits follow from the prototypes.
+The limits follow from the prototypes. The first shells are 15 mm across, the smallest of three sizes Kyle could choose
+from.
 
 ## Material and surroundings
 
-*Not answered yet.*
+PETG on Kyle's printer, in a pocket and in a hand, dropped now and then. The magnets are bought; Kyle has about 300.
+They lose strength when hot, so they are not in the part while anything is printed or glued hot.
 
 ## What has not been checked
 
-*Not answered yet.*
+- Everything. Nothing has been printed.
+- The pull of these magnets through plastic, and which pull Theo likes.
+- The strength of the magnets. The listing calls them refrigerator magnets; Kyle calls them rare earth.
+- Whether a pressed-in plug keeps a magnet in after a drop. Until then, prototypes stay with an adult nearby, and the
+  plugs are glued.
+- Whether a shell of 15 mm is pleasant to hold. Kyle chose the smallest size because it prints fastest.
+- Whether the magnets of two neighbouring slots disturb each other, or a shell in a lid or pocket.
 
 ## Test plan
 
 What to print or try, in which order, and what would make us change the design. A result that settles a line above
 replaces it.
 
-*Not answered yet.*
+1. **Pull.** One shell, three slots. Choose the slot that needs a small, sudden pull. If none does, change the magnets
+   or their number before anything else.
+2. **Two slots.** Both shells at the final distance: do they snap home by themselves, and do they stay when the case is
+   upside down?
+3. **Lid.** A flip-top on that case. Does it snap shut and stay open? If not satisfying, try a slide-top.
+4. **Hand.** Theo carries it for a week.
+5. **Drop.** From a table onto a hard floor, ten times. No magnet comes loose.

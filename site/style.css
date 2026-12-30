@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space);
+  background: var(--bench);
+  color: var(--ink);
+  font: var(--size-body) / 1.5 var(--text);
+}
+h1 {
+  margin: 0;
+  font-size: var(--size-title);
+}
+header p,
+footer,
+small {
+  color: var(--soft);
+}
+footer,
+small {
+  font-size: var(--size-small);
+}
+a {
+  color: var(--next);
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 2fr;
+  gap: var(--space);
+  align-items: start;
+}
+form,
+section {
+  min-width: 0;
+  padding: var(--space);
+  border-radius: var(--round);
+  background: var(--paper);
+}
+fieldset {
+  margin: var(--space) 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  font-weight: 600;
+}
+.field {
+  display: block;
+  margin: var(--space) 0;
+}
+.field small {
+  display: block;
+}
+input,
+select,
+button {
+  min-height: 44px;
+  padding: 0 var(--space);
+  border: 1px solid var(--edge);
+  border-radius: var(--round);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.field input,
+.field select {
+  display: block;
+  width: 100%;
+}
+button.next {
+  border-color: var(--next);
+  background: var(--next);
+  color: var(--on-next);
+}
+button:disabled {
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 3px solid var(--next);
+  outline-offset: 2px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+#viewer {
+  height: 420px;
+}
+#viewer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#problem,
+.trouble {
+  color: var(--trouble);
+  white-space: pre-line;
+}
+#progress {
+  width: 100%;
+}
+#parts {
+  padding: 0;
+  list-style: none;
+}
+#parts li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--space) / 2) 0;
+}
+.ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 148px;
+  height: 148px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ribbon a {
+  position: absolute;
+  top: 40px;
+  right: -50px;
+  width: 220px;
+  padding: 3px 0;
+  text-align: center;
+  font-size: var(--size-small);
+  line-height: 1.35;
+  color: var(--on-next);
+  background: var(--next);
+  text-decoration: none;
+  transform: rotate(45deg);
+  pointer-events: auto;
+}
+.ribbon a:hover {
+  text-decoration: underline;
+}
+.ribbon a:focus-visible {
+  outline-color: currentcolor;
+  outline-offset: -4px;
+}
+.ribbon b {
+  display: block;
+}
+header {
+  padding-right: 150px;
+}
+@media (max-width: 800px) {
+  header {
+    padding-right: 0;
+  }
+  .ribbon {
+    margin: calc(-1 * var(--space)) calc(-1 * var(--space)) var(--space);
+  }
+  .ribbon {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .ribbon a {
+    position: static;
+    display: block;
+    width: auto;
+    transform: none;
+  }
+  .ribbon b {
+    display: inline;
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

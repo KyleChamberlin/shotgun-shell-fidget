@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+core/target/
+site/vendor/rust/
+site/vendor/openscad/openscad.js
+site/vendor/openscad/openscad.wasm
+.DS_Store
+__pycache__/
+test-results/
+playwright-report/
+.ruff_cache/
+.rumdl_cache/
+.venv/

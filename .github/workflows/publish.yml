@@ -1,0 +1,106 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MISE_AUTO_INSTALL: "false"
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publishes: ${{ steps.pages.outputs.publishes }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - id: pages
+        run: mise/tasks/project/publishes >>"$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: node pnpm rust github:wasm-bindgen/wasm-bindgen http:openscad-wasm
+      - run: pnpm install --frozen-lockfile
+      - run: mise run build
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: dist
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [unit, core, "cad:fit", "cad:native"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: node pnpm rust github:wasm-bindgen/wasm-bindgen python uv ast-grep pipx:sca2d http:openscad http:openscad-wasm
+      - run: pnpm install --frozen-lockfile
+      - run: mise run "test:$TASK"
+        env:
+          TASK: ${{ matrix.task }}
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: node pnpm
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: github-pages
+      - run: mkdir dist && tar -xf artifact.tar -C dist
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --only-shell chromium
+      - run: mise run --skip-deps test:e2e --shard "$SHARD/$SHARDS"
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+      - if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report
+          if-no-files-found: ignore
+  deploy:
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.publishes == 'true'
+    needs: [build, suite, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

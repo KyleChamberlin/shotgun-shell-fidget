@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#1c2126, #eef1f4);
+  --soft: light-dark(#545e68, #a9b4bf);
+  --paper: light-dark(#ffffff, #1b2025);
+  --bench: light-dark(#f1f3f5, #12161a);
+  --edge: light-dark(#7d8893, #76828e);
+  --next: light-dark(#1d5fa8, #8dc0f5);
+  --on-next: light-dark(#ffffff, #10263c);
+  --trouble: light-dark(#a3261c, #ffb1a8);
+  --part: #8fa3b5;
+  --text: system-ui, sans-serif;
+  --size-small: 14px;
+  --size-body: 16px;
+  --size-title: 28px;
+  --space: 16px;
+  --round: 8px;
+}

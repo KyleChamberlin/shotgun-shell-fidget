@@ -1,0 +1,5 @@
+[files]
+extend-exclude = ["cad/LICENSE", "site/vendor/", "*.lock", "pnpm-lock.yaml"]
+
+[default.extend-words]
+metalness = "metalness"

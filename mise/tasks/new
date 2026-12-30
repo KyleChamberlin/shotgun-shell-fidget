@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#MISE description="Start a new project from this template: repository, tools and hooks in one go"
+#USAGE arg "<name>" help="Name of the new repository, such as cable-clip"
+#USAGE flag "--private" help="Keep the repository to yourself; the site then needs a paid GitHub plan"
+#USAGE flag "--parent <dir>" help="Folder to put it in; next to this repository when left out"
+set -euo pipefail
+
+template=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+visibility=--public
+if [ "${usage_private:-false}" = true ]; then visibility=--private; fi
+author=$(git config user.name)
+email=$(git config user.email)
+cd "${usage_parent:-$MISE_PROJECT_ROOT/..}"
+gh repo create "${usage_name?}" --template "$template" "$visibility" --clone
+cd "$usage_name"
+git config user.name "$author"
+git config user.email "$email"
+mise trust --quiet
+mise install
+mise run setup
+echo "Ready in $PWD. Open your coding agent there and say what you want to make."

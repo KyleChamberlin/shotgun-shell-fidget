@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Every check of the parts themselves: how they fit, and the same shape in both engines"
+set -euo pipefail
+
+mise run test:cad:fit
+mise run test:cad:native

@@ -1,0 +1,97 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+min_hk_version = "2.18.0"
+fail_fast = false
+
+local dependencies = List("package.json", "pnpm-lock.yaml", "mise.toml")
+local model = List("cad/model.scad", "cad/parameters.json")
+
+steps {
+  ["biome"] = (Builtins.biome) {
+    glob = List("*.ts", "*.json", "*.css", "*.html")
+    check = "biome check --error-on-warnings --no-errors-on-unmatched {{files}}"
+    fix = "biome check --write --error-on-warnings --no-errors-on-unmatched {{files}}"
+  }
+  ["ruff"] = Builtins.ruff
+  ["ruff-format"] = Builtins.ruff_format
+  ["types"] {
+    glob = List("**/*.py", "**/*.ts", "core/**", "tsconfig.json", "pyproject.toml", "uv.lock") + dependencies
+    check = "mise run lint:types"
+  }
+  ["rustfmt"] {
+    glob = "core/**/*.rs"
+    check = "cargo fmt --manifest-path core/Cargo.toml --check"
+    fix = "cargo fmt --manifest-path core/Cargo.toml"
+  }
+  ["shfmt"] {
+    types = List("shell")
+    check = "shfmt --diff {{files}}"
+    fix = "shfmt --write {{files}}"
+  }
+  ["shellcheck"] {
+    types = List("shell")
+    check = "shellcheck {{files}}"
+  }
+  ["taplo"] = Builtins.taplo_format
+  ["rumdl"] = Builtins.rumdl
+  ["typos"] {
+    check = "typos --force-exclude {{files}}"
+  }
+  ["pkl"] = Builtins.pkl
+  ["scad"] {
+    glob = "cad/**/*.scad"
+    check = "mise run lint:scad"
+  }
+  ["mise-tasks-valid"] {
+    glob = List("mise.toml", "mise/tasks/**")
+    check = "mise tasks validate"
+  }
+  ["private-keys"] = Builtins.detect_private_key
+  ["merge-conflicts"] = Builtins.check_merge_conflict
+  ["comments"] {
+    check = "mise run lint:comments"
+    fix = "mise run lint:comments --tighten && git add comment-baseline.json"
+  }
+  ["adrs"] {
+    glob = "docs/adr/*.md"
+    check = "mise run lint:adrs"
+  }
+  ["project"] {
+    glob = List("project.json", "README.md", "docs/*.md")
+    check = "mise run project:status --check"
+  }
+  ["clippy"] {
+    glob = List("core/**", "cad/parameters.json", "tests/designs.json")
+    check = "cargo clippy --manifest-path core/Cargo.toml --locked --all-targets -- -D warnings"
+  }
+  ["test-core"] {
+    glob = List("core/**", "cad/parameters.json", "tests/designs.json")
+    check = "mise run test:core"
+  }
+  ["test-unit"] {
+    glob = List("site/**", "core/**", "scripts/**", "docs/*.md", "tests/*.ts", "tests/*.json", "project.json", "mise/tasks/**") + model + dependencies
+    check = "mise run test:unit"
+  }
+}
+
+local acceptance = new Mapping<String, Step> {
+  ["test-e2e"] {
+    glob = List("site/**", "core/**", "tests/e2e/**", "*.ts", "project.json", "mise/tasks/**") + model + dependencies
+    check = "mise run test:e2e"
+  }
+  ["test-cad"] {
+    glob = List("core/**", "site/*.ts", "tests/*cad*", "tests/render-designs.ts", "tests/designs.json", "pyproject.toml", "uv.lock") + model + dependencies
+    check = "mise run test:cad"
+  }
+}
+
+hooks {
+  ["commit-msg"] {
+    steps {
+      ["commit-message"] { check = "mise run lint:commit-message {{commit_msg_file}}" }
+    }
+  }
+  ["pre-push"] { steps = acceptance }
+  ["acceptance"] { steps = acceptance }
+}

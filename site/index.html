@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="{{tagline}}">
+    <title>{{name}}</title>
+    <link rel="stylesheet" href="./identity.css">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="ribbon">
+      <a href="https://github.com/KyleChamberlin/3dprint-project-template" target="_blank" rel="noopener"
+        >Made with <b>3dprint-project-template</b></a
+      >
+    </div>
+    <header>
+      <h1>{{name}}</h1>
+      <p>{{tagline}}</p>
+    </header>
+    <main>
+      <form id="form" novalidate>
+        <label class="field">Start from <select id="preset"></select></label>
+        <div id="fields"></div>
+        <p class="actions">
+          <button type="button" id="open">Open design</button>
+          <button type="button" id="save">Save design</button>
+          <input type="file" id="file" accept=".json,application/json" aria-label="Design file" hidden>
+        </p>
+      </form>
+      <section aria-label="Your parts">
+        <div id="viewer" hidden></div>
+        <div id="checks" role="status"></div>
+        <p class="actions">
+          <button type="button" id="make" class="next" disabled>Make my parts</button>
+          <button type="button" id="cancel" hidden>Cancel</button>
+          <button type="button" id="zip" disabled>Download all</button>
+        </p>
+        <progress id="progress" aria-label="Parts made" hidden></progress>
+        <p id="problem" role="alert" hidden></p>
+        <ul id="parts"></ul>
+      </section>
+    </main>
+    <footer>
+      <p>This is a prototype. Your measurements stay in this browser.</p>
+      <p>
+        Shapes are made by
+        <a href="https://github.com/openscad/openscad/releases/tag/openscad-2026.11-RC1">OpenSCAD 2026.11-RC1</a>, under
+        <a id="engineLicence" href="./index.html">GPL-2.0</a>.
+      </p>
+    </footer>
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>

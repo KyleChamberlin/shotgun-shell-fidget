@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Try digitally how the parts fit together"
+#MISE depends=["build:engine"]
+set -euo pipefail
+
+node --test tests/*.cad.ts

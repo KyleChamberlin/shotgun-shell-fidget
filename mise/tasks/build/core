@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Compile the Rust planner to WebAssembly"
+#MISE dir="{{config_root}}/core"
+#MISE sources=["src/**/*.rs", "Cargo.toml", "Cargo.lock", "../mise.toml"]
+#MISE outputs=["../site/vendor/rust/planner.js", "../site/vendor/rust/planner_bg.wasm"]
+set -euo pipefail
+
+cargo build --locked --release --target wasm32-unknown-unknown
+"$(mise which wasm-bindgen)" --target web --out-dir ../site/vendor/rust \
+  target/wasm32-unknown-unknown/release/planner.wasm

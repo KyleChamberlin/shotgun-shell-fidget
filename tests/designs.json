@@ -1,0 +1,25 @@
+[
+  { "case": "the standard design", "config": {}, "refused_by": [] },
+  {
+    "case": "the smallest sizes",
+    "config": { "width": 30, "depth": 30, "height": 10, "wall": 1.2, "gap": 0 },
+    "refused_by": []
+  },
+  {
+    "case": "the largest sizes",
+    "config": { "width": 200, "depth": 200, "height": 200, "wall": 6, "gap": 1 },
+    "refused_by": []
+  },
+  { "case": "a tray just high enough for its lid", "config": { "height": 10, "wall": 4 }, "refused_by": [] },
+  {
+    "case": "a tray too low for its lid",
+    "config": { "height": 10, "wall": 4.4 },
+    "refused_by": ["planner", "cad"]
+  },
+  { "case": "a tray wider than allowed", "config": { "width": 201 }, "refused_by": ["planner"] },
+  {
+    "case": "a tray wider than the printer",
+    "config": { "width": 150, "bed_x": 120, "bed_y": 120 },
+    "refused_by": ["planner"]
+  }
+]

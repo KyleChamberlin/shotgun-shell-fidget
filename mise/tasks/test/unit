@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="TypeScript, task and parameter tests"
+#MISE depends=["build:core", "build:engine"]
+#USAGE flag "-w --watch" help="Rerun when a file changes"
+set -euo pipefail
+
+if [ "${usage_watch:-false}" = true ]; then
+  exec node --test --watch tests/*.test.ts
+fi
+node --test tests/*.test.ts

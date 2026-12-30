@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Say whether GitHub Pages is switched on for this repository"
+set -euo pipefail
+
+repository=${GITHUB_REPOSITORY:-}
+if [ -z "$repository" ]; then repository='{owner}/{repo}'; fi
+if answer=$(gh api "repos/$repository/pages" 2>&1); then
+  echo "publishes=true"
+elif [[ $answer == *"HTTP 404"* ]]; then
+  echo "publishes=false"
+  echo "::notice::GitHub Pages is off, so nothing is published. Switch it on with: mise run project:publish" >&2
+else
+  echo "$answer" >&2
+  exit 1
+fi

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="Switch on GitHub Pages and publish the site; anyone can open it from then on"
+set -euo pipefail
+
+if [ "$(mise run --quiet project:publishes 2>/dev/null)" = "publishes=false" ]; then
+  gh api --method POST "repos/{owner}/{repo}/pages" -f build_type=workflow --silent
+fi
+page=$(gh api "repos/{owner}/{repo}/pages" --jq .html_url)
+gh repo edit --homepage "$page"
+gh workflow run publish.yml --ref main
+echo "The workflow publishes $page when every test passes. Then run: mise run test:live"

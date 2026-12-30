@@ -17,7 +17,8 @@ Assumed by the agent, nobody has objected:
 
 - Both shells fit both slots, with the same pull.
 - Magnets are locked in behind plastic and cannot come out in use or after a drop. Swallowed magnets are dangerous for
-  children, so glue alone is not enough.
+  children. Kyle asked to seal them in while printing ([ADR 29](adr/0029-seal-magnets-in-during-a-pause.md)).
+- Every magnet chamber has a mark that shows, during the pause, which pole faces up on the plate.
 - The top of a shell can be gripped with two fingers while it sits in its slot.
 
 ## Measurements
@@ -42,15 +43,15 @@ from.
 ## Material and surroundings
 
 PETG on Kyle's printer, in a pocket and in a hand, dropped now and then. The magnets are bought; Kyle has about 300.
-They lose strength when hot, so they are not in the part while anything is printed or glued hot.
+They sit on a bed of 70 °C while the rest is printed; standard ones are rated for 80 °C.
 
 ## What has not been checked
 
 - Everything. Nothing has been printed.
 - The pull of these magnets through plastic, and which pull Theo likes.
 - The strength of the magnets. The listing calls them refrigerator magnets; Kyle calls them rare earth.
-- Whether a pressed-in plug keeps a magnet in after a drop. Until then, prototypes stay with an adult nearby, and the
-  plugs are glued.
+- Whether the magnets keep their pull after printing, and whether they stay in after a drop. Until then, prototypes stay
+  with an adult nearby.
 - Whether a shell of 15 mm is pleasant to hold. Kyle chose the smallest size because it prints fastest.
 - Whether the magnets of two neighbouring slots disturb each other, or a shell in a lid or pocket.
 

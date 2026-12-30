@@ -50,6 +50,17 @@ Without `--final` it prints fast, with few walls. Use `--final` when strength is
 
 If slicing fails, fix the cause. No G-code means no result.
 
+### Magnets, nuts and other things to print in
+
+Kyle prints magnets in instead of gluing them ([ADR 29](../../../docs/adr/0029-seal-magnets-in-during-a-pause.md)):
+
+- Close every chamber of a plate at the same height, 0.2 mm above the magnet, and pass that height as `--pause`.
+- Put a letter beside each chamber, 0.8 mm deep and open at the top until the pause: the pole that faces up
+  **on the plate**. Compute it from the poles that have to meet in the assembled thing, and swap it for a part that is
+  printed turned over. Its foot points at the magnet.
+- Draw the layer at the pause from the G-code and look: chambers open, letters readable, all closed one layer later.
+- Tell Kyle at which height it pauses, how many magnets he needs, and what the letters say.
+
 ## 5. Hand over
 
 Say what the print tells us, what each variant does and costs, time and weight, and at most three things to try with the

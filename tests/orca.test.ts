@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { type TestContext, test } from 'node:test';
-import { presetReader, readGcode } from '../scripts/orca.ts';
+import { layerAbove, pauseHeights, pausesFile, presetReader, readGcode } from '../scripts/orca.ts';
 
 async function presets(t: TestContext) {
   const dir = await mkdtemp(join(tmpdir(), 'orca-'));
@@ -50,4 +50,33 @@ test('time and weight are read, and G-code without them is no result', () => {
   const gcode = '; total filament used [g] = 10.63\n; estimated printing time (normal mode) = 23m 21s\n';
   assert.deepEqual(readGcode(gcode), { time: '23m 21s', grams: 10.63 });
   assert.throws(() => readGcode('; nothing\n'), /nothing was sliced/);
+});
+
+const LAYERS = { initial_layer_print_height: '0.24', layer_height: '0.2', print_sequence: 'by layer' };
+
+test('a pause comes before the first layer above the height that was asked for', () => {
+  assert.equal(layerAbove(2.84, LAYERS), 3.04);
+  assert.equal(layerAbove(0.24, LAYERS), 0.44);
+});
+
+test('a pause in the middle of a layer would leave the chamber half closed, so it is refused', () => {
+  assert.throws(() => layerAbove(2.9, LAYERS), /2\.9 mm is inside a layer.*2\.84 or 3\.04/);
+});
+
+test('pieces printed one after another cannot share a pause', () => {
+  assert.throws(() => layerAbove(2.84, { ...LAYERS, print_sequence: 'by object' }), /by layer/);
+});
+
+test('every plate gets every pause', () => {
+  const file = pausesFile(2, [3, 9.4]);
+  assert.deepEqual(
+    [...file.matchAll(/plate_info id="(\d)"|top_z="([\d.]+)" type="1"/g)].map(([, plate, z]) => plate ?? z),
+    ['1', '3', '9.4', '2', '3', '9.4'],
+  );
+});
+
+test('the heights at which G-code really pauses are read from it', () => {
+  const gcode = ';Z:2.8\nG1 X1\n;Z:3\n;PAUSE_PRINT\nM600\nG1 X2\n;Z:3.2\n';
+  assert.deepEqual(pauseHeights(gcode), [3]);
+  assert.deepEqual(pauseHeights(';Z:3\n; machine_pause_gcode = M600\n'), []);
 });

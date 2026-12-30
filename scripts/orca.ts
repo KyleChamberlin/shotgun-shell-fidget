@@ -57,3 +57,28 @@ export function readGcode(gcode: string) {
   if (!time || !grams) throw Error('OrcaSlicer wrote no printing time or weight, so nothing was sliced.');
   return { time, grams: Number(grams) };
 }
+
+const tidy = (height: number) => Number(height.toFixed(3));
+
+export function layerAbove(height: number, process: Fields) {
+  if (process.print_sequence !== 'by layer') throw Error('A pause needs print_sequence "by layer" in workshop.json.');
+  const [first, step] = [Number(process.initial_layer_print_height), Number(process.layer_height)],
+    below = tidy(first + Math.floor(tidy((height - first) / step)) * step),
+    above = tidy(below + step);
+  if (below !== tidy(height)) throw Error(`${height} mm is inside a layer. Pause at ${below} or ${above} mm.`);
+  return above;
+}
+
+export function pausesFile(plates: number, layers: number[]) {
+  const pauses = layers
+      .map((top) => `<layer top_z="${top}" type="1" extruder="1" color="" extra="" gcode=""/>`)
+      .join(''),
+    plate = (_: unknown, i: number) =>
+      `<plate><plate_info id="${i + 1}"/>${pauses}<mode value="SingleExtruder"/></plate>`;
+  return `<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>${Array.from({ length: plates }, plate).join('')}</custom_gcodes_per_layer>\n`;
+}
+
+export const pauseHeights = (gcode: string) =>
+  [...gcode.matchAll(/^;Z:([\d.]+)$|^;PAUSE_PRINT$/gm)].flatMap(([line], i, all) =>
+    line === ';PAUSE_PRINT' ? [Number(all[i - 1]?.[1])] : [],
+  );

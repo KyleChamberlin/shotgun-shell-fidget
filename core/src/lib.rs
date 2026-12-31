@@ -149,16 +149,16 @@ mod tests {
 
     #[test]
     fn names_the_range_of_an_empty_answer() {
-        let empty = Answers::from([("width".to_owned(), None)]);
-        assert_eq!(plan(&empty).errors, ["Width: enter 30 to 200 mm."]);
+        let empty = Answers::from([("shell_d".to_owned(), None)]);
+        assert_eq!(plan(&empty).errors, ["Shell width: enter 13 to 24 mm."]);
     }
 
     #[test]
     fn turns_a_part_that_only_fits_sideways() {
         let sideways = Answers::from([
-            ("width".to_owned(), Some(200.)),
-            ("bed_x".to_owned(), Some(100.)),
-            ("bed_y".to_owned(), Some(210.)),
+            ("shell_d".to_owned(), Some(24.)),
+            ("bed_x".to_owned(), Some(60.)),
+            ("bed_y".to_owned(), Some(70.)),
         ]);
         assert!(plan(&sideways).errors.is_empty());
     }

@@ -5,7 +5,7 @@ import { expect, test } from './designer.ts';
 test.beforeEach(({ designer }) => designer.open());
 
 test('someone changes a size and takes the whole kit home', async ({ designer }) => {
-  await designer.choose({ Width: 80 });
+  await designer.choose({ 'Shell width': 20 });
   await designer.make();
   await expect(designer.on.picture).toBeVisible();
   const kit = await designer.downloadKit();
@@ -15,24 +15,29 @@ test('someone changes a size and takes the whole kit home', async ({ designer })
     'design.json',
     'model.scad',
     'print-list.txt',
-    'stl/lid.stl',
-    'stl/tray.stl',
+    'stl/barrels.stl',
+    'stl/shell.stl',
+    'stl/stock.stl',
   ]);
-  expect(checkBinaryStl(kit['stl/tray.stl']).size).toEqual([80, 40, 25]);
+  expect(checkBinaryStl(kit['stl/shell.stl']).size).toEqual([22, 22, 44]);
 });
 
 test('one part can be downloaded by itself', async ({ designer, page }) => {
-  await expect(page.getByRole('button', { name: 'Download Lid' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Download Shell' })).toBeDisabled();
   await designer.make();
-  const { bytes } = await designer.download(page.getByRole('button', { name: 'Download Lid' }));
-  expect(checkBinaryStl(bytes).size).toEqual([60, 40, 6]);
+  const { bytes } = await designer.download(page.getByRole('button', { name: 'Download Shell' }));
+  expect(checkBinaryStl(bytes).size).toEqual([20, 20, 44]);
 });
 
 for (const [mistake, sizes, advice] of [
-  ['a size out of range', { Width: 900 }, 'Width: enter 30 to 200 mm.'],
-  ['a size left empty', { Width: '' }, 'Width: enter 30 to 200 mm.'],
-  ['sizes that do not go together', { Height: 10, 'Wall thickness': 6 }, 'Height: enter at least 12 mm'],
-  ['a part too big for the printer', { Height: 100, 'Printer height': 90 }, 'Tray is too big for the printer.'],
+  ['a size out of range', { 'Shell width': 900 }, 'Shell width: enter 13 to 24 mm.'],
+  ['a size left empty', { 'Shell width': '' }, 'Shell width: enter 13 to 24 mm.'],
+  ['sizes that do not go together', { 'Shell width': 14 }, 'Shell width: enter at least 15 mm'],
+  [
+    'a part too big for the printer',
+    { 'Shell length': 70, 'Printer height': 70 },
+    'Barrel block is too big for the printer.',
+  ],
 ] as const)
   test(`${mistake} is explained and cannot be made`, async ({ designer }) => {
     await designer.choose(sizes);
@@ -42,7 +47,7 @@ for (const [mistake, sizes, advice] of [
 
 test('changing a size withdraws the files made for the old one', async ({ designer }) => {
   await designer.make();
-  await designer.choose({ Width: 70 });
+  await designer.choose({ 'Shell length': 50 });
   await expect(designer.on.kitButton).toBeDisabled();
   await expect(designer.on.picture).toBeHidden();
 });
@@ -57,7 +62,7 @@ test('making the parts can be cancelled', async ({ designer }) => {
 
 for (const [fault, source, message] of [
   ['with a hole in it', 'polyhedron([[0,0,0],[60,0,0],[0,40,0],[0,0,25]], [[0,1,2],[0,3,1],[1,3,2]]);', 'has a hole'],
-  ['a tenth of a millimetre too wide', 'cube([60.1, 40, 25]);', 'Tray dimensions differ from plan'],
+  ['a tenth of a millimetre too wide', 'cube([49.7, 34.5, 58.05]);', 'Barrel block dimensions differ from plan'],
   ['that the CAD engine refuses', 'assert(false, "broken source");', 'broken source'],
 ] as const)
   test(`a part ${fault} is never handed over, and making it again works`, async ({ designer, page }) => {
@@ -71,22 +76,22 @@ for (const [fault, source, message] of [
   });
 
 test('a saved design can be opened again', async ({ designer }) => {
-  await designer.choose({ Width: 77 });
+  await designer.choose({ 'Shell length': 57 });
   const { bytes } = await designer.download(designer.on.saveButton);
-  await designer.choose({ Width: 50 });
+  await designer.choose({ 'Shell length': 40 });
   await designer.openDesign(new TextDecoder().decode(bytes));
-  await expect(designer.size('Width')).toHaveValue('77');
+  await expect(designer.size('Shell length')).toHaveValue('57');
 });
 
 test('a design from another version of the parts is refused and changes nothing', async ({ designer }) => {
-  await designer.openDesign(JSON.stringify({ ...designFile(complete({ width: 77 })), cad_version: '0.0.1' }));
+  await designer.openDesign(JSON.stringify({ ...designFile(complete({ shell_h: 57 })), cad_version: '0.0.1' }));
   await expect(designer.on.problem).toContainText('version 0.0.1');
-  await expect(designer.size('Width')).toHaveValue('60');
+  await expect(designer.size('Shell length')).toHaveValue('44');
 });
 
 test('a preset fills in its sizes', async ({ designer, page }) => {
-  await page.getByLabel('Start from').selectOption('Small test print');
-  await expect(designer.size('Height')).toHaveValue('10');
+  await page.getByLabel('Start from').selectOption('Slim shells');
+  await expect(designer.size('Shell width')).toHaveValue('15');
 });
 
 test('without 3D graphics the files are still made', async ({ designer, page }) => {

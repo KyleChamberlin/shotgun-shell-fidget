@@ -37,7 +37,8 @@ def load_solid(path: pathlib.Path) -> Solid:
     assert mesh.is_watertight, f"{path}: not watertight"
     assert mesh.is_winding_consistent, f"{path}: inconsistent winding"
     assert mesh.volume > 0, f"{path}: volume {mesh.volume}"
-    assert len(mesh.split()) == 1, f"{path}: more than one body"
+    pieces = [shell for shell in mesh.split(repair=False) if shell.volume > 0]
+    assert len(pieces) == 1, f"{path}: {len(pieces)} separate pieces"
     return Solid(mesh.extents, mesh.bounds, mesh.volume)
 
 

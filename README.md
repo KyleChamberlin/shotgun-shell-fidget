@@ -1,15 +1,23 @@
 # Shotgun Shell Fidget
 
-A small case with a lid and two shells that magnets hold in place. Open it, pop a shell out, let it snap back in. Theo
-came up with it.
+A pocket-sized double barrel that breaks open like the real thing. Two shells sit in the barrels, held by magnets. Open
+it, shake a shell out, let it snap back in. Theo came up with it.
 
 It is a plastic toy, somewhere between a shotgun shell and a battery. It is not a replica, and it cannot hold or fire
 anything.
 
-**This is a prototype.** Nothing has been printed yet. The CAD file and the site still show a placeholder.
+**This is a prototype.** The shells and their magnets have been printed and tried. The barrels in this shape, the stock
+and the hinge have not.
 
 **Magnets are dangerous when swallowed.** Do not give one to small children, and throw it away when a magnet comes
 loose.
+
+## What you need besides plastic
+
+- Six magnets, 6 mm across and 2 mm thick.
+- One dowel pin of stainless steel, 3 by 30 mm.
+
+Print the shells with 100% infill, because their weight makes them shake free. The print has to pause for the magnets.
 
 ## Run it
 

@@ -6,7 +6,7 @@ import { type TestContext, test } from 'node:test';
 import { makePieces, readSettings } from '../scripts/pieces.ts';
 import { checkBinaryStl } from '../site/stl.ts';
 
-const model = { source: 'cad/model.scad', parts: ['lid'], settings: [], variants: [] };
+const model = { source: 'cad/model.scad', parts: ['shell'], settings: [], variants: [] };
 
 async function draft(t: TestContext, text: string) {
   const dir = await mkdtemp(join(tmpdir(), 'draft-'));
@@ -17,12 +17,12 @@ async function draft(t: TestContext, text: string) {
 }
 
 test('a part is made in the size that was asked for', async () => {
-  const [lid] = await makePieces({ ...model, settings: ['width=80', 'bed_x=300'] });
-  assert.equal(checkBinaryStl(lid?.bytes).size[0], 80);
+  const [shell] = await makePieces({ ...model, settings: ['shell_d=20', 'bed_x=300'] });
+  assert.equal(checkBinaryStl(shell?.bytes).size[0], 22);
 });
 
 test('a size the planner refuses is not made', async () => {
-  await assert.rejects(makePieces({ ...model, settings: ['width=900'] }), /Width: enter 30 to 200 mm/);
+  await assert.rejects(makePieces({ ...model, settings: ['shell_d=900'] }), /Shell width: enter 13 to 24 mm/);
 });
 
 test('a size that does not exist is not ignored', async () => {

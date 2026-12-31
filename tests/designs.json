@@ -1,25 +1,86 @@
 [
-  { "case": "the standard design", "config": {}, "refused_by": [] },
+  {
+    "case": "the standard design",
+    "config": {},
+    "refused_by": []
+  },
   {
     "case": "the smallest sizes",
-    "config": { "width": 30, "depth": 30, "height": 10, "wall": 1.2, "gap": 0 },
+    "config": {
+      "shell_d": 13,
+      "shell_h": 30,
+      "magnet_d": 4,
+      "magnet_h": 1,
+      "cover": 0.4,
+      "stock_l": 40,
+      "wall": 1.6,
+      "gap": 0.2,
+      "hinge_gap": 0.1
+    },
     "refused_by": []
   },
   {
     "case": "the largest sizes",
-    "config": { "width": 200, "depth": 200, "height": 200, "wall": 6, "gap": 1 },
+    "config": {
+      "shell_d": 24,
+      "shell_h": 70,
+      "magnet_d": 10,
+      "magnet_h": 4,
+      "cover": 2,
+      "stock_l": 90,
+      "wall": 4,
+      "gap": 0.5,
+      "hinge_gap": 0.5
+    },
     "refused_by": []
   },
-  { "case": "a tray just high enough for its lid", "config": { "height": 10, "wall": 4 }, "refused_by": [] },
   {
-    "case": "a tray too low for its lid",
-    "config": { "height": 10, "wall": 4.4 },
+    "case": "magnets that just fit in the shells",
+    "config": {
+      "shell_d": 19,
+      "magnet_d": 10
+    },
+    "refused_by": []
+  },
+  {
+    "case": "magnets too wide for the shells",
+    "config": {
+      "shell_d": 18,
+      "magnet_d": 9.5
+    },
     "refused_by": ["planner", "cad"]
   },
-  { "case": "a tray wider than allowed", "config": { "width": 201 }, "refused_by": ["planner"] },
   {
-    "case": "a tray wider than the printer",
-    "config": { "width": 150, "bed_x": 120, "bed_y": 120 },
+    "case": "thin walls and thick shells",
+    "config": {
+      "shell_d": 24,
+      "magnet_d": 4,
+      "wall": 1.6
+    },
+    "refused_by": []
+  },
+  {
+    "case": "thick walls and thin shells",
+    "config": {
+      "shell_d": 13,
+      "magnet_d": 4,
+      "wall": 4
+    },
+    "refused_by": []
+  },
+  {
+    "case": "a shell wider than allowed",
+    "config": {
+      "shell_d": 25
+    },
+    "refused_by": ["planner"]
+  },
+  {
+    "case": "barrels taller than the printer",
+    "config": {
+      "shell_h": 70,
+      "bed_z": 70
+    },
     "refused_by": ["planner"]
   }
 ]

@@ -4,7 +4,7 @@ Date: 2026-12-30
 
 ## Status
 
-Accepted
+Superseded by [31. Shape the case like a break action](0031-shape-the-case-like-a-break-action.md)
 
 ## Context
 

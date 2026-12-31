@@ -5,9 +5,9 @@ mind is changed here, and gets a decision record when it changes direction.
 
 ## What it is
 
-A small case with a lid that holds two removable cylinders, shaped like something between a shotgun shell and a battery.
-A magnet in each shell meets a magnet in the bottom of the case. Opening the case, popping the shells out and letting
-them snap back in is the fidget.
+A small case in the shape of two barrels, with a stock that breaks open like a double barrel. It holds two removable
+cylinders, something between a shotgun shell and a battery. A magnet in each shell meets a magnet at the bottom of its
+barrel. Breaking it open, shaking the shells out and letting them snap back in is the fidget.
 
 The idea is from Theo, Kyle's son. In his words: "The thing you can open that has two slots, it's longer than wide. Two
 Shotgun shells / cylinders with it. It should have a lid. Magnets on each shotgun shell and on the bottom of the case.
@@ -31,7 +31,7 @@ second person can print one from the site with other magnets.)
 
 ## What it is not
 
-- Not a replica. Kyle chose a stylised look, not a real shell.
+- Not a replica. Kyle chose a stylised look, not a real shell, and barrels in basic shapes without details.
 - Not for sale. The prints are not going to be monetised.
 - Never called "Twin" or anything like it. Kyle ruled that name out; the first brief used it.
 
@@ -40,8 +40,8 @@ second person can print one from the site with other magnets.)
 On GitHub, with a site where people fill in their own magnets and sizes. Nothing is sold. Theo may be mentioned by first
 name, as the inventor; no more about him than that. The site goes public once a printed one works.
 
-## The first prototype
+## What the prototypes settled
 
-One shell and a strip with three slots, each with more plastic between the magnets than the one before. It tells us
-which pull feels right. Everything else depends on that: if these magnets are too weak or too strong, the case is wrong
-however good the lid is.
+The shells, their weight and their pull are right, and both hide completely in the case. The open question is the hinge:
+how it swings, and what holds it shut. Magnets are not a goal. Kyle and Theo like how they feel, and a spring that feels
+better is welcome.

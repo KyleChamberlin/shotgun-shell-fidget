@@ -7,7 +7,7 @@ Every part is modelled in the position it prints in, without supports. Do not sc
 gap and export again.
 
 ```sh
-mise run cad:export --set width=80
+mise run cad:export --set shell_d=20
 mise run cad:render
 mise run print:plate --open
 ```

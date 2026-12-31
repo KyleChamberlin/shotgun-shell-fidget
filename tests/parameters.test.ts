@@ -45,12 +45,12 @@ for (const { case: name, config, refused_by } of designs)
   });
 
 test('a saved design opens again with the same sizes', () => {
-  const config = complete({ width: 71 });
+  const config = complete({ shell_h: 51 });
   assert.deepEqual(readDesign(JSON.parse(JSON.stringify(designFile(config)))), config);
 });
 
 test('unknown fields and texts in a design file never reach the CAD file', () => {
-  const config = readDesign({ ...designFile({}), config: { width: '1; cube(9)', extra: 3 } });
+  const config = readDesign({ ...designFile({}), config: { shell_d: '1; cube(9)', extra: 3 } });
   assert.deepEqual(config, complete({}));
 });
 

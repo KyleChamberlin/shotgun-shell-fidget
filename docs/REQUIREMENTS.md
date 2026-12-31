@@ -47,17 +47,21 @@ guess.
 
 ## Material and surroundings
 
-PETG on Kyle's printer, in a pocket and in a hand, dropped now and then. The magnets are bought; Kyle has about 300.
-They sit on a bed of 70 °C while the rest is printed; standard ones are rated for 80 °C.
+Kyle prints every prototype in PLA, because he has a lot of it, and changes to PETG when the design is close to final. A
+printed spring of PLA may be brittle; he accepts that. The finished case lives in a pocket and in a hand, and is dropped
+now and then. The magnets are bought; Kyle has about 300. They sit on a bed of 60 °C with PLA and 70 °C with PETG while
+the rest is printed; standard ones are rated for 80 °C.
 
 ## What has not been checked
 
 - Everything but the shells and their pull. By 2026-12-31 Kyle and Theo had tried a solid shell of 18 by 44 mm, about 14
   g by calculation, over 0.8 mm of plastic, in one slot up to the head and one that hides it. Size, weight and pull are
-  right, and the hidden one is better ([ADR 30](adr/0030-weigh-the-shells-with-solid-plastic.md)). The material is not
-  written down: PETG was planned, but the file Kyle saved that day was set to PLA.
+  right, and the hidden one is better ([ADR 30](adr/0030-weigh-the-shells-with-solid-plastic.md)). All of it was PLA.
+- Whether fits, weight, pull and click stay right in PETG. Every result so far is from PLA. The magnets have not been
+  through the hotter bed.
 - The hinge: whether it swings freely, how tight the pin sits, and whether hook and stock survive a drop.
-- What holds the breech shut: how many magnets, a spring, or both. A spring of PETG may tire or get slack.
+- What holds the breech shut: how many magnets, a spring, or both. By calculation the spring bends 1.8%, more than
+  guides allow PLA that bends often, so a crack in it says nothing about PETG.
 - Whether a stock of 45 mm reaches the middle of the palm.
 - The strength of the magnets. The listing calls them refrigerator magnets; Kyle calls them rare earth.
 - Whether the magnets keep their pull after printing, and whether they stay in after a drop. Until then, prototypes stay
@@ -76,3 +80,4 @@ replaces it.
    it is shaken?
 3. **Hand.** Theo carries it for a week.
 4. **Drop.** From a table onto a hard floor, ten times. No magnet comes loose.
+5. **PETG.** Print the whole case again in PETG and repeat steps 1, 2 and 4 before it is called final.

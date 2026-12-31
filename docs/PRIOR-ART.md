@@ -32,4 +32,4 @@ opened.
 - [Pin sizes for printed hinges](https://3dcalculators.com/blog/3d-printed-hinges): 0.15 to 0.25 mm of room on each side
   where a 3 mm pin turns.
 - [Strain in printed snaps](https://loftsmith.com/guides/snap-fit-3d-printing): about 2% for PETG that bends often along
-  its layers, and 0.5% across them. By calculation, our strip bends 1.8%.
+  its layers, and 0.5% across them. By calculation, our strip bends 1.8%. For PLA it says 1.2%.

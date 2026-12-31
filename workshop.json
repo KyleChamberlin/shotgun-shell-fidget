@@ -1,7 +1,7 @@
 {
   "machine": "Neptune 4 Plus 0.4 - no color pause",
   "process": "0.20mm Standard @Elegoo N4Plus 0.4 nozzle",
-  "filament": "Generic PETG @Elegoo - Copy",
+  "filament": "Generic PLA @Elegoo - Copy",
   "every_print": {
     "elefant_foot_compensation": "0.2",
     "enable_support": "0",

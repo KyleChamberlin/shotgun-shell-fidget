@@ -33,6 +33,11 @@ for (const config of [
   test(`the shells rest on the floor of the barrels: ${name}`, async () => {
     blocked(await overlaps(config, ['barrels(); shells_in_place(-0.1);']));
   });
+  test(`the floor below the shells has no holes: ${name}`, async () => {
+    const pegs = [0, 3, 4, 5, 6].flatMap((distance) => aside(distance, 0, 'cylinder(d=0.5, h=0.4);'));
+    const below = pegs.map((peg) => `barrels(); translate([pitch/2,0,0]) ${peg}`);
+    blocked(await overlaps(config, below));
+  });
   test(`the closed stock keeps the shells in: ${name}`, async () => {
     clear(await overlaps(config, ['stock_in_place(); shells_in_place(0.01);']));
     blocked(await overlaps(config, ['stock_in_place(); shells_in_place(1);']));

@@ -22,6 +22,8 @@ Kyle chose the shape and the break action. The sizes and the way it is built are
 - The hinge lies below the bores, behind the breech. The stock opens past a right angle, so that shells come straight
   out.
 - The stock prints on its breech face and is 45 mm long.
+- The barrels have a closed floor. The case with two heights had holes in it to let air out. Kyle thinks the gap around
+  the shells lets out enough, so they are gone.
 - One pair of magnets at the top of the breech holds it shut. That is a stand-in: a test piece compares it with up to
   three pairs and with a spring that clicks. Kyle wants what feels best, not magnets for their own sake.
 

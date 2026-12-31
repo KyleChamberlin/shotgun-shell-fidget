@@ -59,6 +59,8 @@ the rest is printed; standard ones are rated for 80 °C.
   right, and the hidden one is better ([ADR 30](adr/0030-weigh-the-shells-with-solid-plastic.md)). All of it was PLA.
 - Whether fits, weight, pull and click stay right in PETG. Every result so far is from PLA. The magnets have not been
   through the hotter bed.
+- Whether shells snap home as well over a closed floor. The deep slots that were tried had two holes of 3 mm for the
+  air. Tape over those holes shows it without a new print.
 - The hinge: whether it swings freely, how tight the pin sits, and whether hook and stock survive a drop.
 - What holds the breech shut: how many magnets, a spring, or both. By calculation the spring bends 1.8%, more than
   guides allow PLA that bends often, so a crack in it says nothing about PETG.

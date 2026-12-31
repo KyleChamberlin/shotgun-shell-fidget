@@ -40,7 +40,6 @@ seat_play = 0.2;
 lead_in = 0.6;
 edge = 1;
 mark_depth = 0.8;
-vent_d = 3;
 opening_shown = 40;
 
 slot_magnet_up = "N";
@@ -76,7 +75,6 @@ head_bore_d = bore_d+head;
 barrel_d = head_bore_d+2*wall;
 pitch = head_bore_d+wall;
 barrel_l = slot_floor+shell_h+seat_play;
-vent_x = pocket_d/2+1+vent_d/2;
 
 latch_reach = head_bore_d/2+pocket_d/2+1;
 latch_y = sqrt(latch_reach*latch_reach-pitch*pitch/4);
@@ -211,7 +209,6 @@ module bore() {
   translate([0, 0, flare_z]) cylinder(d1=bore_d, d2=head_bore_d, h=head_flare);
   translate([0, 0, flare_z+head_flare-0.001]) cylinder(d=head_bore_d, h=barrel_l);
   translate([0, 0, barrel_l-lead_in]) cylinder(d1=head_bore_d, d2=head_bore_d+4*lead_in, h=2*lead_in);
-  for (x = [-vent_x, vent_x]) translate([x, 0, -1]) cylinder(d=vent_d, h=slot_floor+2, $fn=32);
 }
 
 module hook() {

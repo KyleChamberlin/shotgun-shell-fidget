@@ -39,8 +39,8 @@ Real things the design has to fit. Say how each was measured and how exact it is
 Why a size can change, and what goes wrong outside its limits. The values are in `cad/parameters.json`.
 
 Kyle wants visitors to change at least the size of the magnets and of the shells, because everyone has other magnets.
-The limits follow from the prototypes. The first shells are 15 mm across, the smallest of three sizes Kyle could choose
-from.
+The limits follow from the prototypes. The first shells were 15 mm across; Theo wants them larger, and maybe a little
+longer.
 
 ## Material and surroundings
 
@@ -49,14 +49,14 @@ They sit on a bed of 70 °C while the rest is printed; standard ones are rated f
 
 ## What has not been checked
 
-- Everything but the first print of one shell and three slots. Kyle tried it by 2026-12-31: the shell, 39 mm long and
-  about 4 g by calculation, is too light to come free when the case is shaken.
-- How heavy a shell has to be, and what makes it heavy in the finished design.
-- The pull of these magnets through plastic, and which pull Theo likes.
+- Everything but the first print of one shell and three slots. Kyle tried it by 2026-12-31: the shell of 15 by 39 mm,
+  about 4 g by calculation, was too light. With 10 g of coins on it, the slot with 0.8 mm of plastic between the magnets
+  was right ([ADR 30](adr/0030-weigh-the-shells-with-solid-plastic.md)).
+- Whether a shell of 18 by 44 mm, about 14 g of solid PETG, behaves the same in a deep slot.
 - The strength of the magnets. The listing calls them refrigerator magnets; Kyle calls them rare earth.
 - Whether the magnets keep their pull after printing, and whether they stay in after a drop. Until then, prototypes stay
   with an adult nearby.
-- Whether a shell of 15 mm is pleasant to hold. Kyle chose the smallest size because it prints fastest.
+- Whether a shell of 18 mm is large enough. Theo found 15 mm too small.
 - Whether the magnets of two neighbouring slots disturb each other, or a shell in a lid or pocket.
 
 ## Test plan
@@ -64,13 +64,9 @@ They sit on a bed of 70 °C while the rest is printed; standard ones are rated f
 What to print or try, in which order, and what would make us change the design. A result that settles a line above
 replaces it.
 
-1. **Pull.** One shell, three slots. Choose the slot that needs a small, sudden pull. If none does, change the magnets
-   or their number before anything else.
-2. **Weight.** An open shell, 48.6 mm long, in the same strip. Add weight until shaking frees it and turning it over
-   does not. An AAA battery is only a test weight, on the agent's advice; choose what to print in once the weight is
-   known.
-3. **Two slots.** Both shells at the final distance: do they snap home by themselves, and do they stay when the case is
-   upside down?
-4. **Lid.** A flip-top on that case. Does it snap shut and stay open? If not satisfying, try a slide-top.
-5. **Hand.** Theo carries it for a week.
-6. **Drop.** From a table onto a hard floor, ten times. No magnet comes loose.
+1. **Two heights.** Both shells in one case: one slot ends at the collar, the other hides the whole shell. Which one is
+   better to play with? Do the shells snap home by themselves, stay when the case is upside down, and come free when it
+   is shaken?
+2. **Lid.** A flip-top on that case. Does it snap shut and stay open? If not satisfying, try a slide-top.
+3. **Hand.** Theo carries it for a week.
+4. **Drop.** From a table onto a hard floor, ten times. No magnet comes loose.

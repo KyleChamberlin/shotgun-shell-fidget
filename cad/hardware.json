@@ -1,0 +1,27 @@
+{
+  "needed": [
+    {
+      "label": "Magnet",
+      "qty": 6,
+      "size": ["magnet_d", "magnet_h"],
+      "listed": [6, 2],
+      "link": "https://www.amazon.com/dp/B07KJ9H31P"
+    },
+    {
+      "label": "Steel dowel pin",
+      "qty": 1,
+      "size": [3, 30],
+      "listed": [3, 30],
+      "link": "https://www.amazon.com/dp/B0DWSNNRV8"
+    }
+  ],
+  "tested": [
+    {
+      "label": "M5 ball plunger",
+      "qty": 1,
+      "size": [10],
+      "listed": [10],
+      "link": "https://www.amazon.com/dp/B099JB4RD4"
+    }
+  ]
+}

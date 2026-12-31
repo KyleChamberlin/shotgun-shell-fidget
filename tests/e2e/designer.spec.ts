@@ -19,7 +19,23 @@ test('someone changes a size and takes the whole kit home', async ({ designer })
     'stl/shell.stl',
     'stl/stock.stl',
   ]);
+  expect(new TextDecoder().decode(kit['print-list.txt'])).toContain('1 × Steel dowel pin, 3 × 30 mm: https://');
   expect(checkBinaryStl(kit['stl/shell.stl']).size).toEqual([22, 22, 44]);
+});
+
+test('someone sees what to buy, and where', async ({ designer }) => {
+  await expect(designer.on.needed).toHaveText([/6 × Magnet, 6 × 2 mm/, /1 × Steel dowel pin, 3 × 30 mm/]);
+  await expect(designer.shop('Magnet')).toHaveAttribute('href', 'https://www.amazon.com/dp/B07KJ9H31P');
+  await expect(designer.shop('Steel dowel pin')).toHaveAttribute('href', 'https://www.amazon.com/dp/B0DWSNNRV8');
+  await expect(designer.on.tested).toHaveText([/1 × M5 ball plunger, 10 mm/]);
+  await expect(designer.shop('M5 ball plunger')).toHaveAttribute('href', 'https://www.amazon.com/dp/B099JB4RD4');
+});
+
+test('magnets of another size are listed, without a link to the wrong ones', async ({ designer }) => {
+  await designer.choose({ 'Magnet width': 8 });
+  await expect(designer.on.needed.first()).toContainText('6 × Magnet, 8 × 2 mm');
+  await expect(designer.shop('Magnet')).toHaveCount(0);
+  await expect(designer.shop('Steel dowel pin')).toBeVisible();
 });
 
 test('one part can be downloaded by itself', async ({ designer, page }) => {

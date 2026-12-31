@@ -18,6 +18,7 @@ import {
 } from './design.ts';
 import { $, the } from './dom.ts';
 import { download, textAt } from './files.ts';
+import { type Component, neededFor, testedFor } from './hardware.ts';
 import { json, kitFiles } from './kit.ts';
 import { type Meshes, makeKit } from './kit-maker.ts';
 import { loadPlanner } from './planner.ts';
@@ -111,6 +112,25 @@ function rowFor({ id, label, qty, size }: Part) {
   return row;
 }
 
+function componentRow({ label, text, link }: Component) {
+  const row = document.createElement('li'),
+    name = document.createElement('span');
+  name.textContent = text;
+  row.append(name);
+  if (link) {
+    const shop = document.createElement('a');
+    Object.assign(shop, { href: link, target: '_blank', rel: 'noopener noreferrer', textContent: 'See on Amazon' });
+    shop.setAttribute('aria-label', `${label} on Amazon`);
+    row.append(shop);
+  }
+  return row;
+}
+
+function showHardware(config: Config) {
+  $('needed').replaceChildren(...neededFor(config).map(componentRow));
+  $('tested').replaceChildren(...testedFor(config).map(componentRow));
+}
+
 function render(problem = '') {
   const errors = plan?.errors ?? [];
   $('checks').replaceChildren(
@@ -139,7 +159,9 @@ function change() {
   job?.abort();
   job = null;
   meshes = null;
-  plan = planner?.(readForm()) ?? null;
+  const config = readForm();
+  plan = planner?.(config) ?? null;
+  showHardware(config);
   render();
 }
 

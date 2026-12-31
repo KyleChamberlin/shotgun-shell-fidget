@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { planner } from '../scripts/planner.ts';
 import { CAD_VERSION, complete, designFile, MEASUREMENTS, PARTS, PRESETS, readDesign } from '../site/design.ts';
+import { neededFor } from '../site/hardware.ts';
 import { sure } from '../site/typed.ts';
 import { evaluate, source } from './cad-engine.ts';
 
@@ -56,4 +57,10 @@ test('unknown fields and texts in a design file never reach the CAD file', () =>
 
 test('a design for other parts is refused with both versions', () => {
   assert.throws(() => readDesign({ ...designFile({}), cad_version: '0.0.1' }), new RegExp(`0\\.0\\.1.*${CAD_VERSION}`));
+});
+
+test('the hinge is made for the pin that people are told to buy', () => {
+  const fixed = (name: string) => Number(sure(source.match(new RegExp(`^${name} = ([\\d.]+);$`, 'm')))[1]);
+  const pin = neededFor(complete({})).find(({ label }) => label === 'Steel dowel pin');
+  assert.equal(pin?.text, `1 × Steel dowel pin, ${fixed('pin_d')} × ${fixed('pin_l')} mm`);
 });

@@ -54,6 +54,7 @@ not ask him again for anything that is in them.
 | Path                  | Holds                                                               |
 | --------------------- | ------------------------------------------------------------------- |
 | `cad/parameters.json` | Every size a visitor can change, its limits, the parts, the presets |
+| `cad/hardware.json`   | What to buy: size, number and shop, and what is still being tested  |
 | `cad/model.scad`      | The only definition of the shapes                                   |
 | `core/src/design.rs`  | Rules between sizes, and the outer size of every part               |
 | `tests/designs.json`  | Designs that have to be accepted or refused                         |

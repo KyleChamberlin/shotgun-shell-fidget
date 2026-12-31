@@ -12,6 +12,8 @@ const byRole = (page: Page) => ({
   saveButton: page.getByRole('button', { name: 'Save design' }),
   checks: page.getByRole('status'),
   problem: page.getByRole('alert'),
+  needed: page.getByRole('list', { name: 'You also need' }).getByRole('listitem'),
+  tested: page.getByRole('list', { name: 'Still being tested' }).getByRole('listitem'),
   picture: page.locator('#viewer canvas'),
 });
 
@@ -28,6 +30,9 @@ export class Designer {
   }
   size(label: string) {
     return this.page.getByRole('spinbutton', { name: `${label} (mm)`, exact: true });
+  }
+  shop(component: string) {
+    return this.page.getByRole('link', { name: `${component} on Amazon`, exact: true });
   }
   async choose(sizes: Readonly<Record<string, number | ''>>) {
     for (const [label, value] of Object.entries(sizes)) await this.size(label).fill(String(value));

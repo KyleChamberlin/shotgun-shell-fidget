@@ -16,6 +16,10 @@ h1 {
   margin: 0;
   font-size: var(--size-title);
 }
+h2 {
+  margin: var(--space) 0 0;
+  font-size: var(--size-body);
+}
 header p,
 footer,
 small {
@@ -105,11 +109,11 @@ button:disabled {
 #progress {
   width: 100%;
 }
-#parts {
+ul.rows {
   padding: 0;
   list-style: none;
 }
-#parts li {
+ul.rows li {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space);

@@ -21,6 +21,8 @@ The part is the agent's choice.
 - The knuckles are printed. A bought hinge needs screws and flat faces that this shape does not have.
 - No spring plunger for now. The M5 ones found cost about 5 dollars each, and the pack on Amazon was sold out. The test
   piece has room for one.
+- `cad/hardware.json` lists what to buy. The site and the kit show it with a link to the shop. A magnet of another size
+  gets no link, because the listing would be wrong.
 
 ## Consequences
 

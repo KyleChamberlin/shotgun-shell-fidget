@@ -10,6 +10,7 @@ Set by Kyle or Theo:
 - Hold two shells side by side in a case that is longer than wide, under a lid.
 - Hold each shell with a pair of magnets, one in the shell and one in the bottom of the case. A small, sudden pull frees
   it.
+- The magnet holds a shell against gravity, but shaking the case throws it free. Kyle set this after the first print.
 - Feel satisfying to open and close, and to pop the shells out and in.
 - Fit in Theo's hand. Kyle compares it to an AirPods case.
 
@@ -25,12 +26,13 @@ Assumed by the agent, nobody has objected:
 
 Real things the design has to fit. Say how each was measured and how exact it is.
 
-| Thing          | Size                                | Source                                                                            |
-| -------------- | ----------------------------------- | --------------------------------------------------------------------------------- |
-| Magnets        | 6 mm across, 2 mm thick             | [Listing](https://www.amazon.com/dp/B07KJ9H31P); not measured                     |
-| 12 gauge shell | 20.55 mm at the base, 69.85 mm long | [Lindcott Armory](https://lindcottarmory.com/cartridge/12-gauge), largest allowed |
-| AA battery     | 14.5 mm across, 50.5 mm long        | Common standard size; not looked up                                               |
-| Theo's hand    | Unknown                             | The case is tried in it                                                           |
+| Thing          | Size                                 | Source                                                                                                           |
+| -------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Magnets        | 6 mm across, 2 mm thick              | [Listing](https://www.amazon.com/dp/B07KJ9H31P); not measured                                                    |
+| 12 gauge shell | 20.55 mm at the base, 69.85 mm long  | [Lindcott Armory](https://lindcottarmory.com/cartridge/12-gauge), largest allowed                                |
+| AA battery     | 14.5 mm across, 50.5 mm long         | Common standard size; not looked up                                                                              |
+| AAA battery    | 10.5 mm across, 44.5 mm long, 11.5 g | [Size](https://www.europeanbatteries.com/battery-sizes), [weight](https://data.energizer.com/pdfs/E92NA0425.pdf) |
+| Theo's hand    | Unknown                              | The case is tried in it                                                                                          |
 
 ## Parameters
 
@@ -47,7 +49,9 @@ They sit on a bed of 70 °C while the rest is printed; standard ones are rated f
 
 ## What has not been checked
 
-- Everything. Nothing has been printed.
+- Everything but the first print of one shell and three slots. Kyle tried it by 2026-12-31: the shell, 39 mm long and
+  about 4 g by calculation, is too light to come free when the case is shaken.
+- How heavy a shell has to be, and what makes it heavy in the finished design.
 - The pull of these magnets through plastic, and which pull Theo likes.
 - The strength of the magnets. The listing calls them refrigerator magnets; Kyle calls them rare earth.
 - Whether the magnets keep their pull after printing, and whether they stay in after a drop. Until then, prototypes stay
@@ -62,8 +66,11 @@ replaces it.
 
 1. **Pull.** One shell, three slots. Choose the slot that needs a small, sudden pull. If none does, change the magnets
    or their number before anything else.
-2. **Two slots.** Both shells at the final distance: do they snap home by themselves, and do they stay when the case is
+2. **Weight.** An open shell, 48.6 mm long, in the same strip. Add weight until shaking frees it and turning it over
+   does not. An AAA battery is only a test weight, on the agent's advice; choose what to print in once the weight is
+   known.
+3. **Two slots.** Both shells at the final distance: do they snap home by themselves, and do they stay when the case is
    upside down?
-3. **Lid.** A flip-top on that case. Does it snap shut and stay open? If not satisfying, try a slide-top.
-4. **Hand.** Theo carries it for a week.
-5. **Drop.** From a table onto a hard floor, ten times. No magnet comes loose.
+4. **Lid.** A flip-top on that case. Does it snap shut and stay open? If not satisfying, try a slide-top.
+5. **Hand.** Theo carries it for a week.
+6. **Drop.** From a table onto a hard floor, ten times. No magnet comes loose.
